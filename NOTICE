@@ -1,0 +1,16 @@
+ZynVox
+Copyright 2026 Praneeth Reddy Illuru
+
+ZynVox is licensed under the GNU General Public License v3.0 or later (GPL-3.0-or-later).
+See LICENSE for the full GNU General Public License text.
+
+This software includes code derived from WhisperLiveKit:
+Copyright 2025 Quentin Fuxa
+Originally licensed under the Apache License, Version 2.0 (see LICENSE-APACHE-2.0).
+
+Third-party upstream components referenced or adapted in this codebase:
+- SimulWhisper (Speech and Audio Technology LAB, Tsinghua University) — Apache-2.0
+- SimulStreaming / whisper_streaming (UFAL) — MIT License
+- NeMo (NVIDIA) — Apache-2.0
+- Silero VAD (snakers4) — MIT License
+- Diart (juanmc2005) — MIT License

@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ZynVox — Real-Time Speech Studio</title>
+    <link rel="icon" type="image/svg+xml" href="/web/src/zynvox_logo.svg" />
+    <link rel="stylesheet" href="live_transcription.css" />
+</head>
+
+<body>
+    <header class="header-container">
+        <div class="topbar">
+            <div class="brand-group">
+                <img class="brand-logo" src="/web/src/zynvox_logo.svg" alt="ZynVox logo" />
+                <div class="brand-meta">
+                    <div class="brand-title-row">
+                        <span class="brand-name">ZynVox</span>
+                        <span class="brand-badge web-only">LIVE STUDIO</span>
+                        <span class="brand-badge ext-only">LIVE CAPTIONS</span>
+                    </div>
+                    <p class="brand-tagline web-only">Ultra-low-latency local speech-to-text, speaker diarization, and real-time translation.</p>
+                </div>
+            </div>
+
+            <div class="topbar-right">
+                <span id="backendBadge" class="metric-pill web-only" title="Active server engine">
+                    <span class="metric-label">Engine</span>
+                    <span id="backendValue">Local</span>
+                </span>
+                <span id="connectionBadge" class="connection-pill" data-state="standby">
+                    <span class="conn-dot"></span>
+                    <span id="connectionText">Standby</span>
+                </span>
+                <button id="copyTranscriptBtn" type="button" class="icon-btn" title="Copy transcript">
+                    Copy
+                </button>
+                <button id="clearTranscriptBtn" type="button" class="icon-btn" title="Clear transcript">
+                    Clear
+                </button>
+                <button id="settingsToggle" type="button" class="settings-toggle" title="Show/hide settings">
+                    <img src="web/src/settings.svg" alt="Settings" />
+                </button>
+            </div>
+        </div>
+
+        <div class="studio-dock">
+            <div class="buttons-container">
+                <button id="recordButton" type="button" aria-label="Start or stop live transcription">
+                    <div class="shape-container">
+                        <div class="shape"></div>
+                    </div>
+                    <span class="record-label">Start Listening</span>
+                    <div class="recording-info">
+                        <div class="wave-container">
+                            <canvas id="waveCanvas"></canvas>
+                        </div>
+                        <div class="timer">00:00</div>
+                    </div>
+                </button>
+            </div>
+
+            <div class="telemetry-strip">
+                <span class="metric-pill" id="sourcePill">
+                    <span class="metric-label">Source</span>
+                    <span id="sourceBadgeValue">Microphone</span>
+                </span>
+                <span class="metric-pill" id="latencyPill">
+                    <span class="metric-label">Latency</span>
+                    <span id="latencyValue">0.0s</span>
+                </span>
+                <div class="capture-switch ext-only" role="group" aria-label="Audio source">
+                    <button type="button" class="capture-chip active" data-source="tab">Tab Audio</button>
+                    <button type="button" class="capture-chip" data-source="mic">Mic</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="settings">
+            <div class="field field-wide">
+                <label for="websocketInput">Server WebSocket URL</label>
+                <input id="websocketInput" type="text" placeholder="ws://localhost:8000/asr" />
+            </div>
+
+            <div class="field">
+                <label id="microphoneSelectLabel" for="microphoneSelect">Microphone Device</label>
+                <select id="microphoneSelect">
+                    <option value="">Default Microphone</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label for="sourceLanguageSelect">Source Language</label>
+                <select id="sourceLanguageSelect">
+                    <option value="auto">Auto-detect</option>
+                    <option value="en">English (en)</option>
+                    <option value="es">Spanish (es)</option>
+                    <option value="fr">French (fr)</option>
+                    <option value="de">German (de)</option>
+                    <option value="hi">Hindi (hi)</option>
+                    <option value="ja">Japanese (ja)</option>
+                    <option value="zh">Chinese (zh)</option>
+                    <option value="ko">Korean (ko)</option>
+                    <option value="pt">Portuguese (pt)</option>
+                    <option value="it">Italian (it)</option>
+                    <option value="ar">Arabic (ar)</option>
+                    <option value="ru">Russian (ru)</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label for="targetLanguageSelect">Target Translation</label>
+                <select id="targetLanguageSelect">
+                    <option value="">Off (No translation)</option>
+                    <option value="en">English (en)</option>
+                    <option value="es">Spanish (es)</option>
+                    <option value="fr">French (fr)</option>
+                    <option value="de">German (de)</option>
+                    <option value="hi">Hindi (hi)</option>
+                    <option value="ja">Japanese (ja)</option>
+                    <option value="zh">Chinese (zh)</option>
+                    <option value="ko">Korean (ko)</option>
+                    <option value="pt">Portuguese (pt)</option>
+                    <option value="it">Italian (it)</option>
+                    <option value="ar">Arabic (ar)</option>
+                </select>
+            </div>
+
+            <div class="theme-selector-container">
+                <label>Theme</label>
+                <div class="segmented" role="radiogroup" aria-label="Theme selector">
+                    <input type="radio" id="theme-dark" name="theme" value="dark" checked />
+                    <label for="theme-dark" title="Dark">
+                        <img src="/web/src/dark_mode.svg" alt="" />
+                        <span>Dark</span>
+                    </label>
+
+                    <input type="radio" id="theme-light" name="theme" value="light" />
+                    <label for="theme-light" title="Light">
+                        <img src="/web/src/light_mode.svg" alt="" />
+                        <span>Light</span>
+                    </label>
+
+                    <input type="radio" id="theme-system" name="theme" value="system" />
+                    <label for="theme-system" title="System">
+                        <img src="/web/src/system_mode.svg" alt="" />
+                        <span>System</span>
+                    </label>
+                </div>
+            </div>
+        </div>
+
+        <p id="status">Click Start Listening to stream audio locally.</p>
+    </header>
+
+    <main class="transcript-container">
+        <div id="emptyState" class="empty-state">
+            <img class="empty-logo" src="/web/src/zynvox_logo.svg" alt="ZynVox" />
+            <h2>Ready for ultra-low-latency transcription</h2>
+            <p class="empty-desc">
+                Audio streams straight to your local ZynVox server with real-time speaker diarization and optional translation.
+            </p>
+            <div class="endpoint-chips web-only">
+                <span><code>ws://</code> /asr</span>
+                <span><code>ws://</code> /v1/realtime</span>
+                <span><code>ws://</code> /v1/listen</span>
+                <span><code>POST</code> /v1/audio/transcriptions</span>
+            </div>
+        </div>
+        <div id="linesTranscript"></div>
+    </main>
+
+    <script src="live_transcription.js"></script>
+</body>
+
+</html>

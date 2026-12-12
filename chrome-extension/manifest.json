@@ -1,0 +1,33 @@
+{
+    "manifest_version": 3,
+    "name": "ZynVox Live Captions",
+    "short_name": "ZynVox",
+    "version": "1.0.0",
+    "description": "Ultra-low-latency local speech-to-text, speaker diarization, and real-time translation for browser tabs and microphones.",
+    "icons": {
+        "16": "icons/icon16.png",
+        "32": "icons/icon32.png",
+        "48": "icons/icon48.png",
+        "128": "icons/icon128.png"
+    },
+    "action": {
+        "default_title": "ZynVox Live Captions",
+        "default_popup": "live_transcription.html",
+        "default_icon": {
+            "16": "icons/icon16.png",
+            "32": "icons/icon32.png",
+            "48": "icons/icon48.png",
+            "128": "icons/icon128.png"
+        }
+    },
+    "background": {
+        "service_worker": "background.js"
+    },
+    "permissions": [
+        "scripting",
+        "tabCapture",
+        "offscreen",
+        "activeTab",
+        "storage"
+    ]
+}
