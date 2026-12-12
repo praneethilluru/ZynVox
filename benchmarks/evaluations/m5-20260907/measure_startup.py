@@ -15,11 +15,11 @@ from pathlib import Path
 
 CHILD = '''
 import json, sys
-from whisperlivekit.core import TranscriptionEngine
+from zynvox.core import TranscriptionEngine
 options = json.loads(sys.argv[1])
 engine = TranscriptionEngine(**options)
 print("__WLK_ENGINE_READY__", flush=True)
-from whisperlivekit.benchmark.metrics import get_system_info
+from zynvox.benchmark.metrics import get_system_info
 print("__WLK_SYSTEM__" + json.dumps(get_system_info()), flush=True)
 '''
 

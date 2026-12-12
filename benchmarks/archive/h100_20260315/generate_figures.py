@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Generate polished benchmark figures for WhisperLiveKit H100 results.
+Generate polished benchmark figures for ZynVox H100 results.
 
 Reads data from results.json, outputs PNGs to this directory.
 Run: python3 benchmarks/h100/generate_figures.py

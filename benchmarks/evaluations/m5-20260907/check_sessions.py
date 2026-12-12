@@ -16,11 +16,11 @@ from pathlib import Path
 
 import numpy as np
 
-from whisperlivekit.benchmark.datasets import load_manifest
-from whisperlivekit.benchmark.metrics import get_system_info
-from whisperlivekit.config import WhisperLiveKitConfig
-from whisperlivekit.core import online_factory
-from whisperlivekit.test_harness import load_audio_pcm
+from zynvox.benchmark.datasets import load_manifest
+from zynvox.benchmark.metrics import get_system_info
+from zynvox.config import ZynVoxConfig
+from zynvox.core import online_factory
+from zynvox.test_harness import load_audio_pcm
 
 
 def describe(tokens, duration):
@@ -44,15 +44,15 @@ def main():
     args = parser.parse_args()
     if args.output.exists():
         parser.error("Choose a new output file")
-    config = WhisperLiveKitConfig(backend=args.backend, lan="en", vac=False,
+    config = ZynVoxConfig(backend=args.backend, lan="en", vac=False,
                                  **json.loads(args.config.read_text()))
     report = {"system": get_system_info(), "config": asdict(config), "sessions": {}, "status": "error"}
     try:
         if args.backend == "mlx-qwen3-asr":
-            from whisperlivekit.asr_mlx_qwen3 import MlxQwen3ASR
+            from zynvox.asr_mlx_qwen3 import MlxQwen3ASR
             shared = MlxQwen3ASR(config)
         else:
-            from whisperlivekit.asr_nemotron_mlx import NemotronMLXASR
+            from zynvox.asr_nemotron_mlx import NemotronMLXASR
             shared = NemotronMLXASR(**asdict(config))
         corpus = load_manifest(args.manifest)
         recordings = {}

@@ -9,7 +9,7 @@ its own environment, plus the engine configuration files:
     WORKSPACE/qwen/.venv        native Qwen candidate (24082a0)
     WORKSPACE/configs/{whisper,nemotron,qwen,metal}.json
 
-Qwen Metal runs in the separately installed vllm-metal environment, with WLK,
+Qwen Metal runs in the separately installed vllm-metal environment, with ZynVox,
 the qwen3-asr-causal submodule and an optional overlay directory on PYTHONPATH.
 
 Order is fixed: Whisper, Nemotron, native Qwen, Qwen Metal; within each backend
@@ -30,7 +30,7 @@ import time
 from datetime import datetime, timezone
 from pathlib import Path
 
-ENTRY = 'import sys; sys.argv[0]="wlk"; from whisperlivekit.cli import main; sys.exit(main())'
+ENTRY = 'import sys; sys.argv[0]="zynvox"; from zynvox.cli import main; sys.exit(main())'
 BACKENDS = (
     # report key, checkout, backend, model label, configuration
     ("whisper-small-la", "whisper", "mlx-whisper", "small", "whisper"),

@@ -1,4 +1,4 @@
-FROM ghcr.io/astral-sh/uv:0.13.10 AS uvbin
+FROM ghcr.io/astral-sh/uv:0.13.15 AS uvbin
 
 # --- MARK: Builder Stage
 FROM nvidia/cuda:12.9.2-cudnn-devel-ubuntu24.04 AS builder-gpu
@@ -25,11 +25,7 @@ RUN uv python install 3.12
 
 # Install dependencies first to leverage caching
 ARG EXTRAS=cu129
-COPY pyproject.toml uv.lock README.md LICENSE /app/
-# The qwen3 extras resolve qwen3-asr-causal from the submodule path
-# (tool.uv.sources); the build context must have submodules initialized:
-#   git submodule update --init
-COPY third_party /app/third_party
+COPY pyproject.toml uv.lock README.md LICENSE NOTICE /app/
 RUN set -eux; \
   set --; \
   for extra in $(echo "${EXTRAS:-}" | tr ',' ' '); do \

@@ -26,13 +26,13 @@ import warnings
 warnings.filterwarnings("ignore")
 logging.basicConfig(level=logging.WARNING)
 for name in [
-    "whisperlivekit", "transformers", "torch", "httpx", "datasets",
+    "zynvox", "transformers", "torch", "httpx", "datasets",
     "numexpr", "faster_whisper",
 ]:
     logging.getLogger(name).setLevel(logging.ERROR)
 
 
-LONG_SAMPLES_PATH = "~/.cache/whisperlivekit/benchmark_data/long_samples.json"
+LONG_SAMPLES_PATH = "~/.cache/zynvox/benchmark_data/long_samples.json"
 
 # ── All configurations to benchmark ──
 # Combo keys: kwargs = extra TranscriptionEngine kwargs; languages = restrict
@@ -102,7 +102,7 @@ def is_backend_available(backend):
             import whisper; return True  # noqa
         elif backend == "voxtral-mlx":
             import mlx.core  # noqa
-            from whisperlivekit.voxtral_mlx.loader import load_voxtral_model; return True  # noqa
+            from zynvox.voxtral_mlx.loader import load_voxtral_model; return True  # noqa
         elif backend == "voxtral":
             from transformers import VoxtralRealtimeForConditionalGeneration; return True  # noqa
         elif backend == "qwen3-streaming":
@@ -152,9 +152,9 @@ async def run_combo_on_samples(combo, samples, lang="en", speed=0):
     Args:
         speed: 0 = compute-unaware (instant dump), 1.0 = compute-aware (real-time)
     """
-    from whisperlivekit.core import TranscriptionEngine
-    from whisperlivekit.metrics import compute_wer
-    from whisperlivekit.test_harness import TestHarness, _engine_cache
+    from zynvox.core import TranscriptionEngine
+    from zynvox.metrics import compute_wer
+    from zynvox.test_harness import TestHarness, _engine_cache
 
     kwargs = {"lan": lang, "pcm_input": True}
     if combo["backend"]:
@@ -440,7 +440,7 @@ def main():
     print(f"Total audio: {total_dur:.0f}s ({total_dur / 60:.1f}min)\n")
 
     # Filter combos to backends that support this language
-    from whisperlivekit.benchmark.compat import backend_supports_language
+    from zynvox.benchmark.compat import backend_supports_language
     combos = [
         c for c in COMBOS
         if backend_supports_language(c["backend"], lang)

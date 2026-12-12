@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Generate combined M5 vs H100 benchmark figure for WhisperLiveKit.
+Generate combined M5 vs H100 benchmark figure for ZynVox.
 
 Produces a WER vs RTF scatter plot comparing Apple M5 (MLX) and
 NVIDIA H100 results on LibriSpeech test-clean.
