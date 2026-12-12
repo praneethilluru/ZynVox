@@ -193,4 +193,4 @@ pytest
 
 ## License & Attribution
 
-**ZynVox** is developed and maintained by **Praneeth Reddy Illuru** and licensed under the **GNU General Public License v3.0 or later (`GPL-3.0-or-later`)**. See [LICENSE](./LICENSE), [LICENSE-APACHE-2.0](./LICENSE-APACHE-2.0), and [NOTICE](./NOTICE) for full license terms and upstream Apache-2.0 attributions.
+**ZynVox** is developed and maintained by **Praneeth Reddy Illuru** and licensed under the **GNU General Public License v3.0 or later (`GPL-3.0-or-later`)**. See [LICENSE](./LICENSE) and [NOTICE](./NOTICE) for full license terms and third-party notices.

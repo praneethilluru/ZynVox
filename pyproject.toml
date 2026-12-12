@@ -9,7 +9,7 @@ description = "Ultra-low-latency local speech-to-text, speaker diarization, and 
 readme = "README.md"
 authors = [{ name = "Praneeth Reddy Illuru" }]
 license = "GPL-3.0-or-later"
-license-files = ["LICENSE", "LICENSE-APACHE-2.0", "NOTICE"]
+license-files = ["LICENSE", "NOTICE"]
 requires-python = ">=3.11, <3.14"
 classifiers = [
     "Development Status :: 4 - Beta",
